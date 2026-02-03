@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+
+<style>
+*{ box-sizing: border-box; }
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e8a,#ff9a9e);
+    font-family: 'Segoe UI', sans-serif;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* floating quotes */
+.quote{
+    position:absolute;
+    background:rgba(255,255,255,0.25);
+    padding:10px 16px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+    animation: float 6s ease-in-out infinite;
+}
+
+.q1{ top:10%; left:5%; }
+.q2{ top:25%; right:5%; animation-delay:1s; }
+.q3{ bottom:30%; left:8%; animation-delay:2s; }
+.q4{ bottom:15%; right:10%; animation-delay:3s; }
+
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+}
+
+.card{
+    background:#fff;
+    width:100%;
+    max-width:350px;
+    padding:35px 25px 90px;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff3366;
+    margin-bottom:25px;
+}
+
+.subtext{
+    font-size:15px;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.buttons{
+    position:relative;
+    height:60px;
+}
+
+button{
+    padding:12px 26px;
+    font-size:16px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    position:absolute;
+    transition:0.3s ease;
+}
+
+#yes{
+    background:#ff3366;
+    color:white;
+    left:30px;
+}
+
+#no{
+    background:#adb5bd;
+    color:white;
+    right:30px;
+}
+
+/* love page */
+.love{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    animation:fade 1s ease;
+}
+
+.heart{
+    font-size:90px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.25); }
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:scale(0.9); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+.love p{
+    font-size:17px;
+    max-width:300px;
+    line-height:1.6;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating quotes -->
+<div class="quote q1">Love is better when it’s simple 💕</div>
+<div class="quote q2">You + Me = Perfect ❤️</div>
+<div class="quote q3">Forever starts with a YES 💖</div>
+<div class="quote q4">Some things feel right instantly ✨</div>
+
+<div class="card" id="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div class="subtext">
+        No pressure. Just vibes ❤️
+    </div>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 💔</button>
+    </div>
+</div>
+
+<div class="love" id="love">
+    <div class="heart">❤️</div>
+    <h1>Best decision ever 😍</h1>
+    <p>
+        Guess this means we just unlocked<br>
+        a new chapter together 💫
+    </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const love = document.getElementById("love");
+
+function moveNo(){
+    const x = Math.random()*160 - 80;
+    const y = Math.random()*160 - 80;
+    noBtn.style.transform = `translate(${x}px,${y}px)`;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click",()=>{
+    card.style.display="none";
+    love.style.display="flex";
+});
+</script>
+
+</body>
+</html>
